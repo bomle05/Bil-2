@@ -1,1 +1,31 @@
+name: Auto Parkering
 
+on:
+  schedule:
+    - cron: '0 */20 * * *'  # Kører hver 20. time
+  workflow_dispatch:        # Tillader manuel start
+
+jobs:
+  park:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+          
+      - name: Installer Python-pakker
+        run: |
+          pip install -r requirements.txt
+          
+      - name: Installer Browser (Chromium)
+        run: |
+          playwright install chromium
+          
+      - name: Kør Parkering
+        run: python main.py
+        env:
+          EPARK_EMAIL: ${{ secrets.EPARK_EMAIL }}
+          EPARK_PASSWORD: ${{ secrets.EPARK_PASSWORD }}
+          EPARK_PLATE: ${{ secrets.EPARK_PLATE }}
+          EPARK_GUEST_EMAIL: ${{ secrets.EPARK_GUEST_EMAIL }}
