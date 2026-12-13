@@ -2,8 +2,9 @@ name: Auto Parkering
 
 on:
   schedule:
-    - cron: '0 */20 * * *'  # Kører hver 20. time
-  workflow_dispatch:        # Tillader manuel start
+    - cron: '0 7 * * *'   # Kører kl. 07:00 UTC (f.eks. 08:00 dansk vintertid)
+    - cron: '0 19 * * *'  # Kører kl. 19:00 UTC (f.eks. 20:00 dansk vintertid)
+  workflow_dispatch:      # Tillader manuel start
 
 jobs:
   park:
