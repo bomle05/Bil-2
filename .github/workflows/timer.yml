@@ -2,9 +2,9 @@ name: Auto Parkering
 
 on:
   schedule:
-    - cron: '0 7 * * *'   # Kører kl. 07:00 UTC (f.eks. 08:00 dansk vintertid)
-    - cron: '0 19 * * *'  # Kører kl. 19:00 UTC (f.eks. 20:00 dansk vintertid)
-  workflow_dispatch:      # Tillader manuel start
+    - cron: '10 7 * * *'   # Kører ca. kl. 08:10 vintertid / 09:10 sommertid (UTC+1/+2)
+    - cron: '10 19 * * *'  # Kører ca. kl. 20:10 vintertid / 21:10 sommertid (UTC+1/+2)
+  workflow_dispatch:       # Gør at du kan teste den manuelt når som helst
 
 jobs:
   park:
@@ -14,15 +14,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-          
+
       - name: Installer Python-pakker
         run: |
           pip install -r requirements.txt
-          
+
       - name: Installer Browser (Chromium)
         run: |
           playwright install chromium
-          
+
       - name: Kør Parkering
         run: python main.py
         env:
